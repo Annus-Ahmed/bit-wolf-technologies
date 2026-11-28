@@ -304,18 +304,6 @@ export function WorldNetworkBackground() {
       ctx.beginPath();
       ctx.arc(hub.x, hub.y, 4, 0, Math.PI * 2);
       ctx.fill();
-      const labelX = width < 640 ? hub.x - 177 : hub.x + 21;
-      ctx.fillStyle = "rgba(3, 20, 33, .88)";
-      ctx.fillRect(labelX, hub.y - 34, 156, 41);
-      ctx.strokeStyle = "rgba(89, 208, 255, .5)";
-      ctx.lineWidth = 0.7;
-      ctx.strokeRect(labelX, hub.y - 34, 156, 41);
-      ctx.font = "700 13px Arial, sans-serif";
-      ctx.fillStyle = "#e1faff";
-      ctx.fillText("PAKISTAN", labelX + 10, hub.y - 17);
-      ctx.font = "9px Arial, sans-serif";
-      ctx.fillStyle = "#81cee8";
-      ctx.fillText("GLOBAL NETWORK HUB", labelX + 10, hub.y - 3);
 
       if (!reduced && visible && !document.hidden)
         frame = requestAnimationFrame(draw);

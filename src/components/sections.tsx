@@ -4,6 +4,12 @@ import { ContactGlobeHero } from "./contact-globe-hero";
 import { services, industries, process } from "@/data/site";
 import { Icon } from "./icon";
 import { Reveal } from "./motion";
+const PAGE_HERO_IMAGES = {
+  about: "about-blue",
+  services: "services-blue",
+  portfolio: "portfolio-blue",
+  commercials: "commercials-blue",
+};
 export function SectionHeading({
   eyebrow,
   title,
@@ -113,7 +119,7 @@ export function PageIntro({
             <ContactGlobeHero />
           ) : (
             <Image
-              src={`/images/heroes/${background}.webp`}
+              src={`/images/heroes/${PAGE_HERO_IMAGES[background]}.webp`}
               alt=""
               fill
               sizes="100vw"

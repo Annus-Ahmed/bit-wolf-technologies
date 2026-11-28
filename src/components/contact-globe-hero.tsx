@@ -71,7 +71,7 @@ export function ContactGlobeHero() {
       aria-hidden="true"
     >
       <image
-        href="/images/heroes/contact-globe-full.webp"
+        href="/images/heroes/contact-globe-blue.webp"
         width="1672"
         height="941"
       />
@@ -89,7 +89,7 @@ export function ContactGlobeHero() {
             cx={route.x}
             cy={route.y}
             r="2.8"
-            fill="#e4ae54"
+            fill="#3b94ff"
             opacity=".6"
           />
           {[0, 1].map((packet) => {
@@ -99,7 +99,7 @@ export function ContactGlobeHero() {
                 key={packet}
                 className="contact-globe-packet"
                 r="4"
-                fill="#ffd16b"
+                fill="#9ad5ff"
               >
                 <animateMotion
                   path={route.path}

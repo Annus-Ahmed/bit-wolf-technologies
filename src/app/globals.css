@@ -1647,6 +1647,13 @@ footer {
   width: 100%;
   height: 100%;
 }
+.page-intro-backdrop--about .page-intro-image,
+.page-intro-backdrop--services .page-intro-image,
+.page-intro-backdrop--portfolio .page-intro-image,
+.page-intro-backdrop--commercials .page-intro-image,
+.page-intro-backdrop--contact .contact-globe-visual {
+  mix-blend-mode: lighten;
+}
 .page-intro-shade {
   position: absolute;
   inset: 0;
