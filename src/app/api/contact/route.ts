@@ -41,9 +41,9 @@ export async function POST(request: Request) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return error(parsed.error.issues[0].message, 400);
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_EMAIL;
+  const to = company.email;
   const from = process.env.EMAIL_FROM;
-  if (!key || !to || !from)
+  if (!key || !from)
     return error(
       `Email enquiries are being set up. Please call ${company.phone} or contact us on WhatsApp.`,
       503,

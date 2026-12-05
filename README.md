@@ -30,7 +30,7 @@ With the development server running, `node scripts/verify-local.mjs` checks inte
 Set these environment variables on the deployment platform:
 
 - `NEXT_PUBLIC_SITE_URL`: actual HTTPS origin, no trailing slash. Used for metadata, sitemap, and contact origin checks.
-- `CONTACT_EMAIL`: inbox receiving enquiries.
+- Enquiries are delivered to `company.email` in `src/data/site.ts` (currently `bitwolftechnologies@gmail.com`). This shared setting also controls the displayed contact email.
 - `RESEND_API_KEY`: server-only Resend API key.
 - `EMAIL_FROM`: sender address on a domain verified with Resend. Do not use an unverified example domain.
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials for persistent, atomic rate limiting (five valid enquiries per network identifier per ten minutes). These are **required for production enquiries**. Development uses an in-memory fallback.

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { PageIntro, IndustryCards } from "@/components/sections";
-export const metadata: Metadata = { title: "Industries We Serve" };
-export default function Industries() {
+export const metadata: Metadata = {
+  title: "Commercials",
+  alternates: { canonical: "/commercials" },
+};
+export default function Commercials() {
   return (
     <>
       <PageIntro

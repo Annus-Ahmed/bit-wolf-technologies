@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/industries", destination: "/commercials", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

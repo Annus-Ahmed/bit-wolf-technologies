@@ -2002,6 +2002,51 @@ footer {
 .portfolio-empty .button {
   margin: 5px;
 }
+.portfolio-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #465b65;
+  border-color: #c9d3d9;
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+}
+.portfolio-filters button span { font-size: 10px; opacity: .65; }
+.portfolio-filters button:hover { background: #dce5e9; border-color: #9eb9c8; }
+.portfolio-filters button[aria-pressed="true"] { background: #152b3a; border-color: #152b3a; color: #fff; }
+.portfolio-filters button:focus-visible, .portfolio-card a:focus-visible { outline: 2px solid #008eff; outline-offset: 5px; }
+.portfolio-results { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 25px; }
+.portfolio-results p { font-size: 12px; color: #586e79; margin: 0; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.portfolio-card { min-width: 0; border: 1px solid #cdd7da; background: #f5f7f6; transition: background-color .45s ease, border-color .45s ease, transform .45s ease, box-shadow .45s ease; }
+.portfolio-card:hover, .portfolio-card:focus-within { background: #dce5e8; border-color: #a7bdc7; transform: translateY(-4px); box-shadow: 0 14px 28px #1733440c; }
+.portfolio-card > a { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.portfolio-media { position: relative; aspect-ratio: 1.45; overflow: hidden; background: #e5edf2; border-bottom: 1px solid #cdd7da; }
+.portfolio-screenshot { position: absolute; inset: 0; }
+.portfolio-screenshot img { object-fit: cover; object-position: top; transition: transform .6s ease; }
+.portfolio-screenshot-full img { object-fit: contain; object-position: center; }
+.portfolio-card:hover .portfolio-screenshot img { transform: scale(1.025); }
+.portfolio-card:hover .portfolio-screenshot-full img { transform: none; }
+.portfolio-project-type { position: absolute; top: 12px; left: 12px; padding: 6px 9px; background: #112633ed; color: #e8f5ff; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
+.portfolio-media-mobile { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 70%, #bfd9ec, #e9eff3 75%); }
+.portfolio-phone { position: relative; height: 88%; aspect-ratio: 430 / 900; border: 4px solid #1c2b35; border-radius: 16px; overflow: hidden; box-shadow: 12px 12px 26px #1b344b25; }
+.portfolio-phone img { object-fit: contain; }
+.portfolio-card-body { padding: 25px; display: flex; flex-direction: column; flex: 1; }
+.portfolio-category { color: #326681; font-size: 9px; text-transform: uppercase; letter-spacing: .09em; line-height: 1.6; margin: 0 0 13px; }
+.portfolio-card h2 { font-size: clamp(21px, 2vw, 26px); line-height: 1.25; letter-spacing: -.035em; margin: 0 0 14px; }
+.portfolio-description { color: #536b76; font-size: 13px; line-height: 1.85; margin: 0 0 26px; }
+.portfolio-visit { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: auto; border-top: 1px solid #cdd7da; padding-top: 17px; color: #153b54; font-size: 12px; }
+.portfolio-visit svg { transition: transform .35s ease; }
+.portfolio-card:hover .portfolio-visit svg { transform: translate(2px, -2px); }
+.portfolio-note { margin-top: 40px; padding-top: 25px; border-top: 1px solid #cdd7da; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+.portfolio-note p { max-width: 570px; color: #586e79; font-size: 12px; line-height: 1.8; margin: 0; }
+.portfolio-note a { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: #153b54; }
+@media (max-width: 1050px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+@media (max-width: 700px) {
+  .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-results, .portfolio-note { flex-direction: column; align-items: flex-start; }
+  .portfolio-card-body { padding: 23px; }
+  .portfolio-filters button { max-width: 100%; text-align: left; }
+}
 .contact-grid {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
@@ -2031,6 +2076,8 @@ footer {
   font-size: 25px;
   color: #395b43;
 }
+.contact-method > .contact-email { font-size: clamp(16px, 1.6vw, 20px); overflow-wrap: anywhere; }
+.footer-contact-email { overflow-wrap: anywhere; }
 .contact-method p {
   margin: 0;
 }

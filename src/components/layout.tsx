@@ -11,7 +11,7 @@ const links = [
   ["About", "/about"],
   ["Services", "/services"],
   ["Portfolio", "/portfolio"],
-  ["Commercials", "/industries"],
+  ["Commercials", "/commercials"],
   ["Contact", "/contact"],
 ];
 export function Brand() {
@@ -173,7 +173,7 @@ export function Footer() {
             {[
               ["About Us", "/about"],
               ["Our Work", "/portfolio"],
-              ["Industries", "/industries"],
+              ["Commercials", "/commercials"],
               ["Our Process", "/process"],
               ["Contact Us", "/contact"],
             ].map(([l, h]) => (
@@ -186,6 +186,9 @@ export function Footer() {
             <h3>Let’s connect</h3>
             <a href={"tel:" + company.tel}>
               <Phone size={15} /> {company.phone}
+            </a>
+            <a className="footer-contact-email" href={"mailto:" + company.email}>
+              {company.email}
             </a>
             <p className="inline">
               <MapPin size={15} /> Pakistan · Working globally

@@ -188,7 +188,7 @@ export default function Home() {
           eyebrow="BUILT AROUND YOUR WORLD"
           title="Different businesses. Shared possibilities."
           description="Digital solutions shaped around your commercials, your people, and your next chapter."
-          link={["Explore Commercials", "/industries"]}
+          link={["Explore Commercials", "/commercials"]}
         />
         <IndustryCards />
       </section>

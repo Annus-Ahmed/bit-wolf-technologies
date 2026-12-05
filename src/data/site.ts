@@ -1,9 +1,10 @@
 export const company = {
   name: "BIT-WOLF Technologies",
-  phone: "+92 317 0561010",
-  tel: "+923170561010",
+  phone: "+92 371 1512806",
+  tel: "+923711512806",
+  email: "bitwolftechnologies@gmail.com",
   whatsapp:
-    "https://wa.me/923170561010?text=Hello%20BIT-WOLF%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20development%20project.",
+    "https://wa.me/923711512806?text=Hello%20BIT-WOLF%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20development%20project.",
 };
 export const services = [
   {

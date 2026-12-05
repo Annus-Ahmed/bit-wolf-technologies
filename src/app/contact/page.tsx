@@ -34,6 +34,10 @@ export default async function Contact({
             <a href={"tel:" + company.tel}>{company.phone}</a>
           </div>
           <div className="contact-method">
+            <small>EMAIL US</small>
+            <a className="contact-email" href={"mailto:" + company.email}>{company.email}</a>
+          </div>
+          <div className="contact-method">
             <small>BASED IN PAKISTAN</small>
             <p>Open to projects in Pakistan and internationally.</p>
           </div>

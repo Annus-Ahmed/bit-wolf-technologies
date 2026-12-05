@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/layout";
 import { getSiteUrl } from "@/lib/site-url";
+import { company } from "@/data/site";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion";
 import "./globals.css";
@@ -54,7 +55,8 @@ export default function RootLayout({
     name: "BIT-WOLF Technologies",
     url: getSiteUrl(),
     logo: "/images/bit-wolf-original.png",
-    telephone: "+923170561010",
+    telephone: company.tel,
+    email: company.email,
     founder: [
       { "@type": "Person", name: "Umer Abbas" },
       { "@type": "Person", name: "Annus Ahmed" },
@@ -63,7 +65,11 @@ export default function RootLayout({
   };
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+      {/* Grammarly can add attributes to body before hydration; keep this escape hatch at this element only. */}
+      <body
+        className={`${manrope.variable} ${spaceGrotesk.variable}`}
+        suppressHydrationWarning
+      >
         <a href="#main" className="skip-link">
           Skip to content
         </a>

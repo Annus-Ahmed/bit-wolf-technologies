@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/portfolio",
-    "/industries",
+    "/commercials",
     "/process",
     "/contact",
     "/privacy-policy",

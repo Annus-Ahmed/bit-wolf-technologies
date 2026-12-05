@@ -6,7 +6,7 @@ Project: https://vercel.com/anaxs-projects/bit-wolf-technologies
 
 Production URL: https://bit-wolf-technologies-anaxs-projects.vercel.app
 
-Automatic deployments are connected to the main branch. NEXT_PUBLIC_SITE_URL is configured for Production. Add the five contact/provider variables below in the project settings to activate enquiry delivery.
+Automatic deployments are connected to the main branch. NEXT_PUBLIC_SITE_URL is configured for Production. Add the four contact/provider variables below in the project settings to activate enquiry delivery. The enquiry recipient is `bitwolftechnologies@gmail.com`, maintained as `company.email` in `src/data/site.ts`.
 
 Use the Next.js preset, this folder as the project root, `npm run build`, and the default output directory. Use the team's commercial Vercel plan. GitHub can be connected later for automatic deployments; a first deployment can be uploaded directly.
 
@@ -15,15 +15,16 @@ Use the Next.js preset, this folder as the project root, `npm run build`, and th
 | Name                       | Value                                                                                                                   | Type   |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------ |
 | `NEXT_PUBLIC_SITE_URL`     | Final HTTPS site origin, without a path. May initially be omitted; metadata and sitemap detect Vercel's production URL. | Config |
-| `CONTACT_EMAIL`            | Real inbox receiving enquiries.                                                                                         | Config |
 | `RESEND_API_KEY`           | Resend API key for the verified sending domain.                                                                         | Secret |
 | `EMAIL_FROM`               | Sender at your verified domain, e.g. `BIT-WOLF Technologies <enquiries@YOUR-DOMAIN>`. Replace this example.             | Config |
 | `UPSTASH_REDIS_REST_URL`   | HTTPS REST endpoint from Upstash Redis > Connect > REST.                                                                | Config |
 | `UPSTASH_REDIS_REST_TOKEN` | Read/write REST token for that database.                                                                                | Secret |
 
-Enter keys directly in Vercel, not in chat or source files. All five contact/provider variables are required for production email enquiries. The site can render before these are configured, while the form directs visitors to phone or WhatsApp.
+Enter keys directly in Vercel, not in chat or source files. All four contact/provider variables are required for production email enquiries. The site can render before these are configured, while the form directs visitors to phone or WhatsApp.
 
 ## Resend
+
+For initial testing without an owned domain, register the Resend account using `bitwolftechnologies@gmail.com` and set `EMAIL_FROM` to `BIT-WOLF Technologies <onboarding@resend.dev>`. Resend's test sender can only deliver to the account owner's email address, which must match the enquiry recipient. This does not enable sending to other recipients or customer confirmation emails. See https://resend.com/docs/knowledge-base/403-error-resend-dev-domain.
 
 Add a sending domain you own at https://resend.com. Add its supplied DNS records without changing existing email records and wait for verification. Create a sending API key, set the sender at that domain, and set the recipient to your actual inbox. A sending identity does not create a mailbox. A `vercel.app` website address is fine for hosting, but email needs a sending domain you control.
 

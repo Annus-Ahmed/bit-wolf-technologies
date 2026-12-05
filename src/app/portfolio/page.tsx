@@ -9,7 +9,7 @@ export default function Work() {
         background="portfolio"
         eyebrow="OUR WORK"
         title="Ideas become possibilities."
-        description="A growing space for our software projects, digital experiences, and the thinking behind them."
+        description="Explore our websites, applications and working demos — built to turn business challenges into useful digital experiences."
       />
       <section className="container content-section">
         <Portfolio />
