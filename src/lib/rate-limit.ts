@@ -3,8 +3,11 @@ const windows = new Map<string, { count: number; reset: number }>();
 export async function allowContact(ip: string): Promise<boolean> {
   const key =
     "bitwolf:contact:" + createHash("sha256").update(ip).digest("hex");
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const customUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const url = customUrl || process.env.KV_REST_API_URL;
+  const token = customUrl
+    ? process.env.UPSTASH_REDIS_REST_TOKEN
+    : process.env.KV_REST_API_TOKEN;
   if (url && token) {
     const response = await fetch(url + "/eval", {
       method: "POST",

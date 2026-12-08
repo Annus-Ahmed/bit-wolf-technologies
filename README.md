@@ -30,10 +30,10 @@ With the development server running, `node scripts/verify-local.mjs` checks inte
 Set these environment variables on the deployment platform:
 
 - `NEXT_PUBLIC_SITE_URL`: actual HTTPS origin, no trailing slash. Used for metadata, sitemap, and contact origin checks.
-- Enquiries are delivered to `company.email` in `src/data/site.ts` (currently `bitwolftechnologies@gmail.com`). This shared setting also controls the displayed contact email.
+- `CONTACT_TO_EMAIL`: recipient inbox for enquiries; defaults to `company.email` in `src/data/site.ts` (`bitwolftechnologies@gmail.com`). The shared company setting controls the displayed contact email.
 - `RESEND_API_KEY`: server-only Resend API key.
 - `EMAIL_FROM`: sender address on a domain verified with Resend. Do not use an unverified example domain.
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials for persistent, atomic rate limiting (five valid enquiries per network identifier per ten minutes). These are **required for production enquiries**. Development uses an in-memory fallback.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`, or the Vercel integration's `KV_REST_API_URL` and `KV_REST_API_TOKEN`: Redis REST credentials for persistent, atomic rate limiting (five valid enquiries per network identifier per ten minutes). One complete pair is **required for production enquiries**. Development uses an in-memory fallback.
 
 The contact form validates on both client and server, requires consent, checks request origin and body size, includes a honeypot, and uses Resend idempotency keys to avoid duplicate delivery on retries. Enquiries are sent as plain text with the visitor address as Reply-To. Secrets stay on the server. Provider acceptance is required before success is shown; this does not guarantee inbox delivery. Missing configuration returns a helpful unavailable state and directs visitors to WhatsApp or phone. Production fails closed if the shared limiter is unavailable. Configure only trusted proxy headers if deploying outside Vercel; an edge rate-limit or bot challenge can supplement this protection.
 

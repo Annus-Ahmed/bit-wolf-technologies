@@ -7,14 +7,10 @@ const error = (message: string, status: number) =>
   NextResponse.json({ error: message }, { status });
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  const expected = process.env.NEXT_PUBLIC_SITE_URL
-    ? new URL(process.env.NEXT_PUBLIC_SITE_URL).origin
-    : new URL(
-        new URL(request.url).protocol +
-          "//" +
-          (request.headers.get("host") || new URL(request.url).host),
-      ).origin;
-  if (origin && origin !== expected)
+  const allowedOrigins = new Set([new URL(request.url).origin]);
+  if (process.env.NEXT_PUBLIC_SITE_URL)
+    allowedOrigins.add(new URL(process.env.NEXT_PUBLIC_SITE_URL).origin);
+  if (origin && !allowedOrigins.has(origin))
     return error("This request origin is not permitted.", 403);
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     return error("Expected a JSON enquiry.", 415);
@@ -41,8 +37,8 @@ export async function POST(request: Request) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return error(parsed.error.issues[0].message, 400);
   const key = process.env.RESEND_API_KEY;
-  const to = company.email;
-  const from = process.env.EMAIL_FROM;
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || company.email;
+  const from = process.env.EMAIL_FROM?.trim();
   if (!key || !from)
     return error(
       `Email enquiries are being set up. Please call ${company.phone} or contact us on WhatsApp.`,

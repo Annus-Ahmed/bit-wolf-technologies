@@ -4,9 +4,9 @@ Repository: https://github.com/Annus-Ahmed/bit-wolf-technologies
 
 Project: https://vercel.com/anaxs-projects/bit-wolf-technologies
 
-Production URL: https://bit-wolf-technologies-anaxs-projects.vercel.app
+Production URL: https://bitwolftechnologies.com
 
-Automatic deployments are connected to the main branch. NEXT_PUBLIC_SITE_URL is configured for Production. Add the four contact/provider variables below in the project settings to activate enquiry delivery. The enquiry recipient is `bitwolftechnologies@gmail.com`, maintained as `company.email` in `src/data/site.ts`.
+Automatic deployments are connected to the main branch. NEXT_PUBLIC_SITE_URL is configured for Production. Add the four provider variables below in the project settings to activate enquiry delivery. `CONTACT_TO_EMAIL` controls the recipient and defaults to `company.email` in `src/data/site.ts` (`bitwolftechnologies@gmail.com`).
 
 Use the Next.js preset, this folder as the project root, `npm run build`, and the default output directory. Use the team's commercial Vercel plan. GitHub can be connected later for automatic deployments; a first deployment can be uploaded directly.
 
@@ -15,6 +15,7 @@ Use the Next.js preset, this folder as the project root, `npm run build`, and th
 | Name                       | Value                                                                                                                   | Type   |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------ |
 | `NEXT_PUBLIC_SITE_URL`     | Final HTTPS site origin, without a path. May initially be omitted; metadata and sitemap detect Vercel's production URL. | Config |
+| `CONTACT_TO_EMAIL`        | Recipient inbox; defaults to `bitwolftechnologies@gmail.com`.                                                          | Config |
 | `RESEND_API_KEY`           | Resend API key for the verified sending domain.                                                                         | Secret |
 | `EMAIL_FROM`               | Sender at your verified domain, e.g. `BIT-WOLF Technologies <enquiries@YOUR-DOMAIN>`. Replace this example.             | Config |
 | `UPSTASH_REDIS_REST_URL`   | HTTPS REST endpoint from Upstash Redis > Connect > REST.                                                                | Config |
@@ -31,6 +32,8 @@ Add a sending domain you own at https://resend.com. Add its supplied DNS records
 ## Upstash
 
 Create a Redis database in Upstash or through Vercel Marketplace. Copy its REST endpoint and read/write REST token into the exact variable names above. A read-only token cannot perform rate limiting.
+
+The connected Vercel Marketplace database `bitwolf-contact-rate-limit` uses the free plan and injects `KV_REST_API_URL` and `KV_REST_API_TOKEN` into Production automatically. The app accepts this pair directly; no copying or decrypting credentials is needed. Do not use `KV_REST_API_READ_ONLY_TOKEN` for the limiter.
 
 ## Preview and custom domains
 
