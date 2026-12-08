@@ -9,13 +9,14 @@ export async function allowContact(ip: string): Promise<boolean> {
     ? process.env.UPSTASH_REDIS_REST_TOKEN
     : process.env.KV_REST_API_TOKEN;
   if (url && token) {
-    const response = await fetch(url + "/eval", {
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
       body: JSON.stringify([
+        "EVAL",
         "local n = redis.call('INCR', KEYS[1]); if n == 1 then redis.call('EXPIRE', KEYS[1], 600) end; return n",
         1,
         key,

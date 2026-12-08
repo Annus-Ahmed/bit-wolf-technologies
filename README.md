@@ -25,6 +25,8 @@ npm start
 
 With the development server running, `node scripts/verify-local.mjs` checks internal routes, custom 404, sitemap, robots, invalid enquiry requests, and rate limiting without sending email. This script requires Node.js 22.18+ for native TypeScript support.
 
+`node scripts/verify-rate-limit.mjs` verifies the Upstash REST command format, credential aliases and production failure handling without external requests or real credentials.
+
 ## Email and spam protection
 
 Set these environment variables on the deployment platform:
