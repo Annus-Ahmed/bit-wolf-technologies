@@ -1500,13 +1500,11 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 9px 12px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #384448;
-  border-radius: 4px;
+  border-radius: 50%;
   color: #d1d8d6;
-  font-size: 12px;
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
 }
 .footer-socials a:hover,

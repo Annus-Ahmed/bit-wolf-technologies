@@ -3,9 +3,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Menu, X, MessageCircle, Phone, MapPin } from "lucide-react";
+import {
+  SiFacebook,
+  SiInstagram,
+  SiTiktok,
+  SiX,
+  SiGithub,
+} from "react-icons/si";
 import { company, services, socialAccounts } from "@/data/site";
 import { Reveal, ScrollProgress } from "./motion";
+const socialIcons = {
+  Facebook: SiFacebook,
+  Instagram: SiInstagram,
+  TikTok: SiTiktok,
+  X: SiX,
+  GitHub: SiGithub,
+};
 const links = [
   ["Home", "/"],
   ["About", "/about"],
@@ -159,19 +173,24 @@ export function Footer() {
               <br />
               Meaningful business impact.
             </p>
-            <nav className="footer-socials" aria-label="BIT-WOLF social accounts">
-              {socialAccounts.map((account) => (
-                <a
-                  key={account.name}
-                  href={account.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${account.name} (opens in a new tab)`}
-                >
-                  {account.name}
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              ))}
+            <nav
+              className="footer-socials"
+              aria-label="BIT-WOLF social accounts"
+            >
+              {socialAccounts.map((account) => {
+                const Icon = socialIcons[account.name];
+                return (
+                  <a
+                    key={account.name}
+                    href={account.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${account.name} (opens in a new tab)`}
+                  >
+                    <Icon size={20} aria-hidden="true" />
+                  </a>
+                );
+              })}
             </nav>
           </div>
           <div>
@@ -201,7 +220,10 @@ export function Footer() {
             <a href={"tel:" + company.tel}>
               <Phone size={15} /> {company.phone}
             </a>
-            <a className="footer-contact-email" href={"mailto:" + company.email}>
+            <a
+              className="footer-contact-email"
+              href={"mailto:" + company.email}
+            >
               {company.email}
             </a>
             <p className="inline">
