@@ -12,6 +12,10 @@ export const socialAccounts = [
   { name: "TikTok", url: "https://www.tiktok.com/@bitwolf.technologies?lang=en" },
   { name: "X", url: "https://x.com/BitWolfTech" },
   { name: "GitHub", url: "https://github.com/BitWolf-Technologies" },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/bitwolf-technologies-496a52455/",
+  },
 ] as const;
 
 export const services = [

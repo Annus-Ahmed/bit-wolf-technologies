@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageCircle, Phone, MapPin } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa6";
 import {
   SiFacebook,
   SiInstagram,
@@ -19,6 +20,7 @@ const socialIcons = {
   TikTok: SiTiktok,
   X: SiX,
   GitHub: SiGithub,
+  LinkedIn: FaLinkedinIn,
 };
 const links = [
   ["Home", "/"],
