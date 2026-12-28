@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle, Phone, MapPin } from "lucide-react";
-import { company, services } from "@/data/site";
+import { Menu, X, MessageCircle, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { company, services, socialAccounts } from "@/data/site";
 import { Reveal, ScrollProgress } from "./motion";
 const links = [
   ["Home", "/"],
@@ -159,6 +159,20 @@ export function Footer() {
               <br />
               Meaningful business impact.
             </p>
+            <nav className="footer-socials" aria-label="BIT-WOLF social accounts">
+              {socialAccounts.map((account) => (
+                <a
+                  key={account.name}
+                  href={account.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${account.name} (opens in a new tab)`}
+                >
+                  {account.name}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              ))}
+            </nav>
           </div>
           <div>
             <h3>What we do</h3>

@@ -6,6 +6,14 @@ export const company = {
   whatsapp:
     "https://wa.me/923711512806?text=Hello%20BIT-WOLF%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20software%20development%20project.",
 };
+export const socialAccounts = [
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597575746368" },
+  { name: "Instagram", url: "https://www.instagram.com/bitwolf_technologies/" },
+  { name: "TikTok", url: "https://www.tiktok.com/@bitwolf.technologies?lang=en" },
+  { name: "X", url: "https://x.com/BitWolfTech" },
+  { name: "GitHub", url: "https://github.com/BitWolf-Technologies" },
+] as const;
+
 export const services = [
   {
     slug: "web-software-development",

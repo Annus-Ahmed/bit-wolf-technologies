@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer } from "@/components/layout";
 import { getSiteUrl } from "@/lib/site-url";
-import { company } from "@/data/site";
+import { company, socialAccounts } from "@/data/site";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/motion";
 import "./globals.css";
@@ -57,6 +57,7 @@ export default function RootLayout({
     logo: "/images/bit-wolf-original.png",
     telephone: company.tel,
     email: company.email,
+    sameAs: socialAccounts.map((account) => account.url),
     founder: [
       { "@type": "Person", name: "Umer Abbas" },
       { "@type": "Person", name: "Annus Ahmed" },

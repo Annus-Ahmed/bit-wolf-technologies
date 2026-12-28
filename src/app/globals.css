@@ -1490,6 +1490,35 @@ footer {
 .footer-grid .brand {
   margin-bottom: 24px;
 }
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #384448;
+  border-radius: 4px;
+  color: #d1d8d6;
+  font-size: 12px;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  background-color: #008eff1a;
+  border-color: #008eff;
+  color: #ffffff;
+}
+.footer-socials a:focus-visible {
+  outline: 2px solid #008eff;
+  outline-offset: 3px;
+}
 .inline {
   display: flex !important;
   align-items: center;
