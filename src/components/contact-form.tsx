@@ -54,7 +54,11 @@ export function ContactForm({ initialService }: { initialService: string }) {
           result?.error || "Your enquiry could not be sent. Please try again.",
         );
       setState("success");
-      window.dispatchEvent(new Event("bitwolf:enquiry-sent"));
+      window.dispatchEvent(
+        new CustomEvent("bitwolf:enquiry-sent", {
+          detail: parsed.data.requestId,
+        }),
+      );
       setMessage(
         "Thank you! Your enquiry has been sent. The BIT-WOLF team will be in touch using your preferred contact method.",
       );

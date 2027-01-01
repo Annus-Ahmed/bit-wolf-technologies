@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact";
 import { allowContact } from "@/lib/rate-limit";
+import { scheduleConversion } from "@/lib/meta-capi";
 import { company, services } from "@/data/site";
 export const runtime = "nodejs";
 const error = (message: string, status: number) =>
@@ -106,6 +107,11 @@ export async function POST(request: Request) {
         "Email confirmation was unavailable. Please contact us on WhatsApp.",
         502,
       );
+    scheduleConversion(request, {
+      name: "Lead",
+      id: d.requestId,
+      path: "/contact",
+    });
     return NextResponse.json({ success: true });
   } catch {
     return error(

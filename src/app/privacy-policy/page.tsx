@@ -47,21 +47,30 @@ export default function Privacy() {
           request access, correction, or deletion by calling {company.phone} or
           contacting the team on WhatsApp.
         </p>
-        <h2 id="marketing">Marketing cookies and Meta Pixel</h2>
+        <h2 id="marketing">
+          Marketing cookies, Meta Pixel and Conversions API
+        </h2>
         <p>
-          We store your cookie choice in this browser. If you accept marketing
-          cookies, we use Meta Pixel to measure and improve our advertising.
-          Meta may receive the page URL, IP address, browser and device information,
-          cookie identifiers, service and portfolio views, phone and WhatsApp
-          clicks, and whether an enquiry was sent successfully. We do not include
-          your form answers in our Pixel events.
+          We remember your choice in local storage. When you accept, we also set
+          a consent cookie so our server can check your choice. We use the Meta
+          Pixel in your browser and the Conversions API on our server to measure
+          and improve advertising. Both use the same event ID to avoid double
+          counting. Meta may receive the page URL, IP address, browser and
+          device information, cookie identifiers, service and portfolio views,
+          phone and WhatsApp clicks, and whether an enquiry was sent
+          successfully. We do not include your name, email, phone number,
+          company or enquiry text in these events. Our server sends the page
+          path without query parameters and may include existing Meta browser
+          and click cookies (_fbp and _fbc).
         </p>
         <p>
           You can decline and still use the site and contact us. To withdraw
-          permission for future tracking, open Cookie settings in the footer
-          and select Decline. Clearing browser storage resets your choice.
-          See <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a> for
-          details about how Meta uses information. External services such as
+          permission for future tracking, open Cookie settings in the footer and
+          select Decline. Clearing browser storage resets your choice. See{" "}
+          <a href="https://www.facebook.com/privacy/policy/">
+            Meta’s privacy policy
+          </a>{" "}
+          for details about how Meta uses information. External services such as
           WhatsApp have their own privacy policies.
         </p>
         <h2>Review before launch</h2>
