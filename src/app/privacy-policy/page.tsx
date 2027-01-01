@@ -47,12 +47,22 @@ export default function Privacy() {
           request access, correction, or deletion by calling {company.phone} or
           contacting the team on WhatsApp.
         </p>
-        <h2>Cookies and external links</h2>
+        <h2 id="marketing">Marketing cookies and Meta Pixel</h2>
         <p>
-          This implementation does not set advertising or analytics cookies.
-          Links to WhatsApp take you to a separate service governed by its own
-          policies. Any future analytics or additional data processing requires
-          this policy to be updated.
+          We store your cookie choice in this browser. If you accept marketing
+          cookies, we use Meta Pixel to measure and improve our advertising.
+          Meta may receive the page URL, IP address, browser and device information,
+          cookie identifiers, service and portfolio views, phone and WhatsApp
+          clicks, and whether an enquiry was sent successfully. We do not include
+          your form answers in our Pixel events.
+        </p>
+        <p>
+          You can decline and still use the site and contact us. To withdraw
+          permission for future tracking, open Cookie settings in the footer
+          and select Decline. Clearing browser storage resets your choice.
+          See <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a> for
+          details about how Meta uses information. External services such as
+          WhatsApp have their own privacy policies.
         </p>
         <h2>Review before launch</h2>
         <p>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import MarketingConsent from "@/components/marketing-consent";
+import MetaPixel from "@/components/meta-pixel";
 import { Header, Footer } from "@/components/layout";
 import { getSiteUrl } from "@/lib/site-url";
 import { company, socialAccounts } from "@/data/site";
@@ -79,6 +81,9 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
         </MotionProvider>
+        <MarketingConsent>
+          <MetaPixel />
+        </MarketingConsent>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

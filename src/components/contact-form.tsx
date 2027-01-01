@@ -49,11 +49,12 @@ export function ContactForm({ initialService }: { initialService: string }) {
         body: JSON.stringify(parsed.data),
       });
       const result = await response.json();
-      if (!response.ok)
+      if (!response.ok || result?.success !== true)
         throw new Error(
-          result.error || "Your enquiry could not be sent. Please try again.",
+          result?.error || "Your enquiry could not be sent. Please try again.",
         );
       setState("success");
+      window.dispatchEvent(new Event("bitwolf:enquiry-sent"));
       setMessage(
         "Thank you! Your enquiry has been sent. The BIT-WOLF team will be in touch using your preferred contact method.",
       );

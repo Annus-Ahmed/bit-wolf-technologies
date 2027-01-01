@@ -247,6 +247,7 @@ export function Footer() {
           </span>
           <div>
             <Link href="/privacy-policy">Privacy Policy</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new Event("bitwolf:cookie-settings"))}>Cookie settings</button>
             <Link href="/terms">Terms & Conditions</Link>
           </div>
         </div>

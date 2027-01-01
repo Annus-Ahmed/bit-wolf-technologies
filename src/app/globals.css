@@ -1534,8 +1534,48 @@ footer {
 }
 .footer-bottom > div {
   display: flex;
+  flex-wrap: wrap;
   gap: 25px;
 }
+.footer-bottom button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cookie-panel {
+  position: fixed;
+  z-index: 110;
+  bottom: 16px;
+  left: 16px;
+  width: min(410px, calc(100% - 32px));
+  max-height: 80dvh;
+  overflow: auto;
+  padding: 22px;
+  color: white;
+  background: #11191f;
+  border: 1px solid #374854;
+  border-radius: 12px;
+  box-shadow: 0 10px 36px #0003;
+}
+.cookie-panel p {
+  margin: 8px 0 16px;
+  color: #d3e0eb;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.cookie-panel a { text-decoration: underline; }
+.cookie-panel div { display: flex; gap: 12px; }
+.cookie-panel button {
+  flex: 1;
+  min-height: 44px;
+  background: #203747;
+  color: white;
+  border: 1px solid #55758b;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.cookie-panel button:hover, .cookie-panel button:focus-visible { background: #005fae; }
+#marketing { scroll-margin-top: 110px; }
 .footer-wordmark {
   display: flex;
   justify-content: center;
